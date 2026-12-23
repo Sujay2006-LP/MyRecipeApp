@@ -52,6 +52,7 @@ dependencies {
     implementation("io.ktor:ktor-client-android:3.6.3")
     implementation("io.ktor:ktor-client-content-negotiation:3.6.3")
     implementation("io.ktor:ktor-serialization-kotlinx-json:3.6.3")
+    implementation(libs.androidx.material3)
     // For Serialization
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
