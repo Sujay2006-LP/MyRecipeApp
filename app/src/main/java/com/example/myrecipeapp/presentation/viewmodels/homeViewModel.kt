@@ -31,6 +31,9 @@ private set
 
     private var allrecipes : List<RecipeDTO> =emptyList()
 
+    init {
+        fetchrecipes()
+    }
     fun fetchrecipes() {
         isloading = true
         errormessage=null

@@ -1,5 +1,6 @@
 package com.example.myrecipeapp.presentation.screens.home
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -11,28 +12,28 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MenuOpen
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.currentComposer
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.modifier.modifierLocalOf
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.example.myrecipeapp.presentation.components.LoadingIndicator
 import com.example.myrecipeapp.presentation.viewmodels.homeViewModel
 import com.example.myrecipeapp.ui.theme.Myorange
 
 @Composable
-fun homescreen(onRecipeClick :(Int) ->Unit ,
+fun Homescreen(onRecipeClick :(Int) ->Unit ,
                viewModel: homeViewModel= viewModel()
 ) {
     Scaffold(
@@ -52,12 +53,13 @@ fun homescreen(onRecipeClick :(Int) ->Unit ,
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .background(color = Myorange.copy(alpha=0.02f))
                 .padding(innerPadding)
 
 
                 ){
 when{
-    viewModel.isloading ->LoadingIndicator()
+    viewModel.isloading -> LoadingIndicator(strokeWidth = 1.dp)
 
     viewModel.errormessage !=null ->{
         Box(modifier = Modifier.fillMaxSize(),
@@ -99,6 +101,48 @@ when{
 item(span = { GridItemSpan(currentLineSpan = maxLineSpan)}) {
     HomeHeader()
 }
+            if(viewModel.categories.size>1) {
+                item(span= { GridItemSpan(currentLineSpan = maxLineSpan)}){
+                    categorySection(
+                        categories = viewModel.categories,
+                        selected = viewModel.selectedcategory,
+                        onSelected = viewModel::oncategorySelected
+                    )
+                }
+
+            }
+            item(span= { GridItemSpan(currentLineSpan = maxLineSpan)}) {
+
+            SectionHeader(
+                title=if (viewModel.selectedcategory=="All") "All recipes" else viewModel.selectedcategory,
+                icon = Icons.Default.MenuOpen
+            )
+            }
+            if(viewModel.recipes.isEmpty()){
+                item(span= { GridItemSpan(currentLineSpan = maxLineSpan)}){
+                    Box(modifier = Modifier.fillMaxWidth()
+                        .padding(48.dp) ,
+                        contentAlignment = Alignment.Center) {
+Text(
+    text="No recipes found" ,
+    fontSize = 24.sp,
+    fontWeight = FontWeight.Bold,
+    color=Myorange
+)
+                    }
+                }
+
+            }
+            else {
+                items(viewModel.recipes, key ={it.id}){
+                    recipe->
+                   RecipeCard(recipe=recipe,
+                       onClick = {onRecipeClick(recipe.id)}
+                   )
+                }
+
+            }
+
         }
     }
 
