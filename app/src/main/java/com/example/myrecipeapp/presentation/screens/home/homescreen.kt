@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.myrecipeapp.presentation.components.LoadingIndicator
+import com.example.myrecipeapp.presentation.components.errorMessage
 import com.example.myrecipeapp.presentation.viewmodels.homeViewModel
 import com.example.myrecipeapp.ui.theme.Myorange
 
@@ -61,36 +62,8 @@ fun Homescreen(onRecipeClick :(Int) ->Unit ,
 when{
     viewModel.isloading -> LoadingIndicator(strokeWidth = 1.dp)
 
-    viewModel.errormessage !=null ->{
-        Box(modifier = Modifier.fillMaxSize(),
-            contentAlignment = Alignment.Center)
-        {
-            Text(
-                text=viewModel.errormessage ?: "",
-                fontSize=24.sp,
-                fontWeight = FontWeight.SemiBold ,
-                color=Myorange
-
-            )
-            Spacer(modifier = Modifier.height(24.dp) )
-            Button(onClick = {viewModel.fetchrecipes()
-            },
-            modifier = Modifier.fillMaxWidth()
-                .padding(horizontal = 24.dp) ,
-                colors = ButtonDefaults.buttonColors(
-                    containerColor = Myorange,
-                    contentColor = Color.White
-                )) {
-                Text(
-                    "Retry" ,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        }
-
-
-    }
+    viewModel.errormessage !=null ->errorMessage(errorMessage = viewModel.errormessage,
+        onRetry = {viewModel.fetchrecipes()})
     else ->{
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
