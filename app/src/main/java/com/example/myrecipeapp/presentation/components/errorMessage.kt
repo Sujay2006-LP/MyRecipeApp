@@ -27,7 +27,7 @@ fun errorMessage(
     onRetry :() ->Unit
 ) {
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().padding(horizontal = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -40,10 +40,9 @@ fun errorMessage(
 
         )
         Spacer(modifier = Modifier.height(24.dp) )
-        Button(onClick = {onRetry
-        },
-            modifier = Modifier.fillMaxWidth()
-                .padding(horizontal = 24.dp) ,
+        Button(onClick = onRetry
+        ,
+            modifier = Modifier.fillMaxWidth(),
             colors = ButtonDefaults.buttonColors(
                 containerColor = Myorange,
                 contentColor = Color.White
