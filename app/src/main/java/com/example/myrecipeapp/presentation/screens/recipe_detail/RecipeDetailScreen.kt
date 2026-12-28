@@ -47,7 +47,17 @@ fun RecipeDetailScreen(
                 viewModel.isloading -> LoadingIndicator(strokeWidth = 1.dp)
                 viewModel.errormessage !=null ->errorMessage(errorMessage = viewModel.errormessage,
                     onRetry = {viewModel.fetchRecipeDetails(recipeId)})
+
+
+
+viewModel.recipes!=null -> {
+RecipeDetailContent(details = viewModel.recipes!!)
+}
+
+
             }
+
+
 
         }
 
