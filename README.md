@@ -1,6 +1,6 @@
 # 🍳 MyRecipeApp
 
-A modern, responsive Android application built with **Kotlin** and **Jetpack Compose** (Material 3) that allows users to discover delicious recipes, filter by cuisine categories, and view detailed cooking instructions and nutrition stats.
+A modern, responsive Android application built with **Kotlin** and **Jetpack Compose** (Material 3) that allows users to discover delicious recipes, filter by cuisine categories, and view detailed cooking instructions and nutrition stats
 
 ---
 
