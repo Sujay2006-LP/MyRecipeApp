@@ -76,7 +76,7 @@ Card(
         )
 
         Column(
-            modifier = Modifier.height(12.dp)
+            modifier = Modifier.padding(12.dp)
         ) {
             Text(
                 text=recipe.name ,

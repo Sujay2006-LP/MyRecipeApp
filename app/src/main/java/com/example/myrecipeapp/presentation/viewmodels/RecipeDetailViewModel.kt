@@ -26,23 +26,17 @@ class RecipeDetailViewModel: ViewModel() {
     var recipes by mutableStateOf<RecipeDTO?>(null)
         private set
     fun fetchRecipeDetails(id:Int) {
-
-        isloading=true
-        errormessage=null
-        try {
-            viewModelScope.launch {
+        isloading = true
+        errormessage = null
+        viewModelScope.launch {
+            try {
                 recipes = repository.getrecipeById(id)
+            } catch (e: Exception) {
+                errormessage = e.message ?: "An unexpected error occurred"
+            } finally {
+                isloading = false
             }
         }
-        catch (e: Exception){
-            errormessage=e.message?:"an unexpected error"
-        }
-        finally {
-            isloading=false
-        }
-
-
-
     }
 
 

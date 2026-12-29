@@ -97,32 +97,47 @@ Spacer(modifier = Modifier.width(12.dp) )
                horizontalArrangement = Arrangement.SpaceEvenly,
                verticalAlignment = Alignment.CenterVertically
            ) {
-Statitems(icon = Icons.Default.Schedule,
-    label = "Prep" ,
-    value="${details.prepTimeMinutes}m")
+               Statitems(
+                   icon = Icons.Default.Schedule,
+                   label = "Prep",
+                   value = "${details.prepTimeMinutes}m"
+               )
 
-               VerticalDivider(modifier = Modifier.height(36.dp),
+               VerticalDivider(
+                   modifier = Modifier.height(36.dp),
                    thickness = 1.dp,
-                   color = Color.Gray.copy(alpha = 0.5f))
+                   color = Color.Gray.copy(alpha = 0.5f)
+               )
 
-               Statitems(icon = Icons.Default.Whatshot ,
-                   label = "cook" ,
-                   value="${details.cookTimeMinutes}m")
-               VerticalDivider(modifier = Modifier.height(36.dp),
+               Statitems(
+                   icon = Icons.Default.Whatshot,
+                   label = "Cook",
+                   value = "${details.cookTimeMinutes}m"
+               )
+
+               VerticalDivider(
+                   modifier = Modifier.height(36.dp),
                    thickness = 1.dp,
-                   color = Color.Gray.copy(alpha = 0.5f))
+                   color = Color.Gray.copy(alpha = 0.5f)
+               )
 
-               Statitems(icon = Icons.Default.Egg,
-                   label = "serves" ,
-                   value="${details.servings}")
+               Statitems(
+                   icon = Icons.Default.Egg,
+                   label = "Serves",
+                   value = "${details.servings}"
+               )
 
-               VerticalDivider(modifier = Modifier.height(36.dp),
+               VerticalDivider(
+                   modifier = Modifier.height(36.dp),
                    thickness = 1.dp,
-                   color = Color.Gray.copy(alpha = 0.5f))
+                   color = Color.Gray.copy(alpha = 0.5f)
+               )
 
-               Statitems(icon = Icons.Default.LocalFireDepartment,
-                   label = "calories" ,
-                   value="${details.caloriesPerServing} calories")
+               Statitems(
+                   icon = Icons.Default.LocalFireDepartment,
+                   label = "Calories",
+                   value = "${details.caloriesPerServing}"
+               )
 
            }
 

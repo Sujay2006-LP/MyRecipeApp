@@ -42,8 +42,8 @@ private set
                 val result=repository.getAllrecipes()
                 allrecipes=result
 
-                val cuisines =result.map { it.cuisine }
-                categories=listOf("All")+ cuisines
+                val cuisines = result.map { it.cuisine }.distinct()
+                categories = listOf("All") + cuisines
                 applyfilters()
             }
             catch (e: Exception){

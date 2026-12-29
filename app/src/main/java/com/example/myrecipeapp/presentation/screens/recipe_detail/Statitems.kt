@@ -11,28 +11,32 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.myrecipeapp.ui.theme.Myorange
 
 @Composable
-fun Statitems(label : String , value :String ,icon: ImageVector) {
+fun Statitems(label: String, value: String, icon: ImageVector) {
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Icon(
-            imageVector = icon ,
-            contentDescription = null ,
-            tint= Myorange,
-            modifier = Modifier.size(24.dp) ,
-
+            imageVector = icon,
+            contentDescription = null,
+            tint = Myorange,
+            modifier = Modifier.size(22.dp)
         )
         Spacer(modifier = Modifier.height(4.dp))
         Text(
-            text=value ,
-            fontSize = 12.sp,
-
+            text = value,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            color = Color.DarkGray
+        )
+        Spacer(modifier = Modifier.height(2.dp))
+        Text(
+            text = label,
+            fontSize = 11.sp,
             color = Color.Gray
-
         )
     }
-
 }
