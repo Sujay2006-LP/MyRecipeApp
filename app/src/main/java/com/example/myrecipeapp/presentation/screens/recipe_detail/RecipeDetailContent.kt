@@ -34,6 +34,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
+import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -54,34 +55,38 @@ fun RecipeDetailContent(details: RecipeDTO) {
     Column(
         modifier = Modifier.fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(horizontal =16.dp ),
+            .padding(horizontal =16.dp )
+            .background(color = Myorange.copy(alpha = 0.02f)),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         AsyncImage(
             model=details.image,
             contentDescription = details.name ,
             modifier=Modifier.fillMaxWidth()
-                .height(220.dp)
+                .height(180.dp)
                 .clip(RoundedCornerShape(24.dp)) ,
             contentScale = ContentScale.Crop
         )
         DetailSection(title = "Recipe Details" , icon = Icons.Default.RemoveRedEye) {
             Text(
                 text=details.name ,
-                fontSize=16.sp,
+                fontSize=24.sp,
                 fontWeight = FontWeight.Bold,
                 color = Color.DarkGray
 
             )
-            Spacer(modifier = Modifier.height(12.dp) )
+            Spacer(modifier = Modifier.height(4.dp) )
 
             Row(
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                horizontalArrangement = Arrangement.Center,
+                modifier = Modifier.fillMaxWidth(),
             ){
                 Infochip(label = details.cuisine , icon = Icons.Default.Public)
-
+Spacer(modifier = Modifier.width(12.dp) )
                 Infochip(label = details.difficulty , icon = Icons.Default.Star)
+                Spacer(modifier = Modifier.width(12.dp) )
                 Infochip(label = details.mealType.firstOrNull() ?: "" , icon = Icons.Default.Bolt)
+                Spacer(modifier = Modifier.width(12.dp) )
 
 
             }
@@ -96,24 +101,24 @@ Statitems(icon = Icons.Default.Schedule,
     label = "Prep" ,
     value="${details.prepTimeMinutes}m")
 
-               HorizontalDivider(modifier = Modifier.height(36.dp),
+               VerticalDivider(modifier = Modifier.height(36.dp),
                    thickness = 1.dp,
-                   color = Color.Gray.copy(alpha = 0.2f))
+                   color = Color.Gray.copy(alpha = 0.5f))
 
                Statitems(icon = Icons.Default.Whatshot ,
                    label = "cook" ,
                    value="${details.cookTimeMinutes}m")
-               HorizontalDivider(modifier = Modifier.height(36.dp),
+               VerticalDivider(modifier = Modifier.height(36.dp),
                    thickness = 1.dp,
-                   color = Color.Gray.copy(alpha = 0.2f))
+                   color = Color.Gray.copy(alpha = 0.5f))
 
                Statitems(icon = Icons.Default.Egg,
                    label = "serves" ,
                    value="${details.servings}")
 
-               HorizontalDivider(modifier = Modifier.height(36.dp),
+               VerticalDivider(modifier = Modifier.height(36.dp),
                    thickness = 1.dp,
-                   color = Color.Gray.copy(alpha = 0.2f))
+                   color = Color.Gray.copy(alpha = 0.5f))
 
                Statitems(icon = Icons.Default.LocalFireDepartment,
                    label = "calories" ,
@@ -154,7 +159,7 @@ Statitems(icon = Icons.Default.Schedule,
                 Row(modifier=Modifier.padding(vertical = 6.dp),
                     verticalAlignment = Alignment.Top) {
                     Box(modifier = Modifier
-                        .size(28.dp)
+                        .size(24.dp)
                         .clip(CircleShape)
                         .background(color = Myorange),
                         contentAlignment = Alignment.Center){
@@ -171,7 +176,7 @@ Statitems(icon = Icons.Default.Schedule,
                     Text(
                         text = instruction,
                         color=Color.DarkGray.copy(alpha=0.85f),
-                        modifier = Modifier.padding(top = 4.dp)
+
                     )
 
 

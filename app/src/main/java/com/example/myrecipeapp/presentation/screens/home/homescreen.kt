@@ -15,8 +15,8 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MenuOpen
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
+
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -33,6 +33,7 @@ import com.example.myrecipeapp.presentation.components.errorMessage
 import com.example.myrecipeapp.presentation.viewmodels.homeViewModel
 import com.example.myrecipeapp.ui.theme.Myorange
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Homescreen(onRecipeClick :(Int) ->Unit ,
                viewModel: homeViewModel= viewModel()
