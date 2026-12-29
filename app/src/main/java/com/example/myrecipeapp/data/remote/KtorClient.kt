@@ -17,5 +17,5 @@ object KtorClient{
             )
         }
     }
-    const val BaseUrl="https://dummy.json.com/"
+    const val BaseUrl="https://dummyjson.com/"
 }
